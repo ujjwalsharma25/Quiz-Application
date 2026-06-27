@@ -1,0 +1,179 @@
+/* Global Reset and Layout Setup */
+.qc-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: #11151c;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  width: 100%;
+}
+
+/* Main Quiz Glass/Dark Card */
+.qc-card {
+  width: 100%;
+  max-width: 480px;
+  background: #181d27;
+  border: 1px solid #262d3a;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.5);
+}
+
+/* Timer and Question Header Row */
+.qc-timer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.qc-timer-label {
+  color: #6b7280;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.qc-timer-value {
+  color: #d4dce8;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Red Indicator when time is running out */
+.qc-timer-low {
+  color: #e8623c;
+}
+
+/* Timer Progress Bar Track */
+.qc-timer-track {
+  height: 4px;
+  background: #262d3a;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+/* Animated Dynamic Progress Bar Fill */
+.qc-timer-fill {
+  height: 100%;
+  background: #5a8dee;
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+/* Question Header Typography */
+.qc-question {
+  color: #f0f3f8;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 24px 0;
+}
+
+/* Options Container Layout */
+.qc-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Option Button Base Style */
+.qc-option {
+  text-align: left;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #2c3442;
+  background: #1d2330;
+  color: #d4dce8;
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+/* Hover and Active states */
+.qc-option:hover:not(:disabled) {
+  border-color: #5a8dee;
+  background: #212a3b;
+}
+
+.qc-option:disabled {
+  cursor: default;
+}
+
+.qc-option-selected {
+  border-color: #5a8dee;
+  background: #233048;
+  color: #ffffff;
+}
+
+.qc-option:focus-visible {
+  outline: 2px solid #5a8dee;
+  outline-offset: 2px;
+}
+
+/* Result Screen Design Layout */
+.qc-result {
+  text-align: center;
+}
+
+.qc-result-label {
+  color: #6b7280;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.qc-score {
+  color: #f0f3f8;
+  font-size: 56px;
+  font-weight: 700;
+  margin: 12px 0 4px 0;
+}
+
+.qc-score-total {
+  color: #6b7280;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.qc-result-message {
+  color: #9aa4b2;
+  font-size: 15px;
+  margin: 0 0 28px 0;
+}
+
+/* Premium Primary CTA (Restart Button) */
+.qc-restart {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  background: #5a8dee;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.qc-restart:hover {
+  background: #487adb;
+}
+
+.qc-restart:focus-visible {
+  outline: 2px solid #d4dce8;
+  outline-offset: 2px;
+}
+
+/* System Accessibility Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .qc-timer-fill,
+  .qc-option,
+  .qc-restart {
+    transition: none;
+  }
+}
